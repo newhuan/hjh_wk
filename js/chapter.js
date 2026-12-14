@@ -1,8 +1,8 @@
 const SEEN_KEY = "waike-seen";
-const PDF_URL = `book/${encodeURIComponent(chapterId)}.pdf`;
 
 const params = new URLSearchParams(location.search);
 const chapterId = params.get("id") || "";
+const PDF_URL = `book/${encodeURIComponent(chapterId)}.pdf`;
 
 const titleEl = document.querySelector("#title");
 const groupEl = document.querySelector("#group");
