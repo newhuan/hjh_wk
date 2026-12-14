@@ -293,6 +293,66 @@ main { padding-bottom: 72px; }
 .explain h4 { margin: 12px 0 6px; font-size: 15px; }
 .explain .li { padding-left: 1em; }
 
+.filter-line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0;
+}
+.filter-name {
+  flex: none;
+  width: 2.6em;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  border: 0;
+  background: transparent;
+  color: #8b93a0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.pill.is-on { background: var(--accent); color: white; }
+.sheet {
+  margin-top: 8px;
+  padding: 18px 12px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.bubble-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 12px 8px;
+  justify-items: center;
+}
+.bubble {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #e1e4ea;
+  background: #f7f8fb;
+  color: #9aa3b2;
+  font-size: 14px;
+}
+.bubble.is-correct { background: #2f9e62; border-color: #2f9e62; color: white; }
+.bubble.is-wrong { background: #e25b5b; border-color: #e25b5b; color: white; }
+.bubble.is-answered { background: #e7eef8; border-color: #b7c7e4; color: var(--ink); }
+.bubble.is-current { box-shadow: 0 0 0 2px var(--ink); }
+.quiz-stats {
+  margin: 16px 0 6px;
+  text-align: center;
+  color: #c4554a;
+  font-size: 13px;
+}
+.quiz-status, .quiz-hint { color: var(--muted); font-size: 14px; }
+.quiz-hint { margin: 14px 0; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.card-actions .reveal:disabled { opacity: 0.4; cursor: default; }
+
 @media (max-width: 640px) {
   h1 { font-size: 32px; }
   .chapter-heading h1 { font-size: 26px; }

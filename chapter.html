@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>章节复习</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header class="chapter-bar">
@@ -33,18 +33,13 @@
       </div>
     </section>
     <section id="panel-quiz" class="panel" hidden>
-      <div class="quiz-tools">
-        <label class="search quiz-search">
-          <span class="search-label">搜题</span>
-          <input id="quiz-search" type="search" placeholder="题干或选项" autocomplete="off">
-        </label>
-        <div id="source-filters" class="filters"></div>
-        <p class="quiz-note">答案默认隐藏。每题单独点「查看答案」，不会把这一章的答案一起打开。</p>
+      <div id="quiz-root">
+        <p class="loading">正在读取习题…</p>
       </div>
-      <div id="questions"></div>
     </section>
   </main>
   <script src="js/pdf.min.js"></script>
+  <script src="js/quiz.js"></script>
   <script src="js/chapter.js"></script>
 </body>
 </html>

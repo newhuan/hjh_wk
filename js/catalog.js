@@ -32,9 +32,9 @@ function render(catalog, keyword) {
     visible += items.length;
     const cards = items.map((chapter) => {
       const opened = Object.keys(seen[chapter.id] || {}).length;
-      const progress = opened
-        ? `<span class="progress">已看 ${opened}/${chapter.questions}</span>`
-        : "";
+      const progress = chapter.accuracy
+        ? `<span class="progress">对${chapter.correct} 错${chapter.wrong} 正确率${chapter.accuracy}%</span>`
+        : (opened ? `<span class="progress">已看 ${opened}/${chapter.questions}</span>` : "");
       const kind = chapter.short
         ? `${chapter.choice} 道选择，${chapter.short} 道简答`
         : `${chapter.questions} 道题`;
@@ -56,7 +56,8 @@ function render(catalog, keyword) {
 }
 
 async function main() {
-  const response = await fetch("data/catalog.json");
+  let response = await fetch("/api/catalog");
+  if (!response.ok) response = await fetch("data/catalog.json");
   if (!response.ok) throw new Error("catalog");
   const catalog = await response.json();
   const input = document.querySelector("#search");
